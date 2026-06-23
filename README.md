@@ -6,7 +6,7 @@ This app shows U.S. states, counties and their population.
 
 - db-init [script](db-init/src/index.js) with [database schema](db-init/src/schema.sql) and [seed data](db-init/src/seed) to initialise Postgres database
 - [backend](backend) written in Node.JS + Express
-- [frontend](frontend) - React single page application
+- [frontend](frontend) - React single page application with [shadcn UI](https://ui.shadcn.com/)
 
 ## Running locally (for testing)
 

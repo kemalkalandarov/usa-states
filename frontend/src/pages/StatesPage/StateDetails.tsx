@@ -11,11 +11,13 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
 import { numberFormatter } from "@/config";
+import { SingleValue } from "./SingleValue";
 
 function StateDetailsCard({ children }: { children?: ReactNode }) {
   return (
@@ -75,42 +77,17 @@ export default function StateDetails() {
         <p className="text-lg font-medium underline-offset-4 pl-4">
           {selectedState}
         </p>
-
-        <div className="grid grid-cols-[2fr_3fr] gap-4 p-3 h-[128px] box-content">
-          {isLoading ? (
-            <Skeleton className="rounded-md h-full" />
-          ) : (
-            <div className="bg-muted/80 rounded-md p-4 text-center h-full">
-              <div className="text-sm text-muted-foreground mb-1 leading-[2]">
-                Counties
-              </div>
-              <div className="text-4xl font-semibold">
-                {data?.counted_counties}
-              </div>
-            </div>
-          )}
-          {isLoading ? (
-            <Skeleton className="rounded-md h-full" />
-          ) : (
-            <div className="bg-muted/80 rounded-md p-4 text-center h-full">
-              <div className="text-sm text-muted-foreground mb-1">
-                Total Population
-              </div>
-              <div className="text-2xl font-semibold">
-                {numberFormatter.format(data?.counted_population ?? 0)}
-              </div>
-              {data?.counted_population === data?.population ? (
-                <span className="text-xs text-green-600">
-                  Matches state population
-                </span>
-              ) : (
-                <span className="text-xs text-orange-400">
-                  Doesn't match state population (
-                  {numberFormatter.format(data?.population ?? 0)})
-                </span>
-              )}
-            </div>
-          )}
+        <div className="grid grid-cols-[3fr_2fr] gap-4 p-3 box-content h-[108px]">
+          <SingleValue
+            isLoading={isLoading}
+            label="Population"
+            value={numberFormatter.format(data?.population ?? 0)}
+          />
+          <SingleValue
+            isLoading={isLoading}
+            label="Counties"
+            value={data?.counted_counties}
+          />
         </div>
         <Table>
           <TableHeader>
@@ -163,6 +140,35 @@ export default function StateDetails() {
             </TableBody>
           </Table>
         </ScrollArea>
+        <Table>
+          <TableFooter>
+            <TableRow>
+              <TableCell className="font-medium pl-4">
+                Total Population
+              </TableCell>
+              <TableCell className="text-right pr-4">
+                {isLoading ? (
+                  <Skeleton className="h-4 w-full" />
+                ) : (
+                  numberFormatter.format(data?.counted_population ?? 0)
+                )}
+              </TableCell>
+            </TableRow>
+          </TableFooter>
+        </Table>
+        <div className="w-full px-4 py-2 flex justify-center">
+          {isLoading ? (
+            <Skeleton className="h-4 w-full" />
+          ) : data?.counted_population === data?.population ? (
+            <span className="text-sm text-green-600">
+              Total population matches state population.
+            </span>
+          ) : (
+            <span className="text-sm text-orange-400">
+              Total population doesn't match state population.
+            </span>
+          )}
+        </div>
       </CardContent>
     </StateDetailsCard>
   );
