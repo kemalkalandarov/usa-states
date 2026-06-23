@@ -86,7 +86,7 @@ export default function StateDetails() {
           <SingleValue
             isLoading={isLoading}
             label="Counties"
-            value={data?.counted_counties}
+            value={data?.counted_counties ?? 0}
           />
         </div>
         <Table>
